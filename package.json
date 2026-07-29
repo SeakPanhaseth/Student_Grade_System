@@ -1,0 +1,13 @@
+{
+  "name": "student_grade_system",
+  "version": "1.0.0",
+  "description": "A console-based Python application for managing student records and grades, with a live weather lookup feature powered by the free Open-Meteo API.",
+  "keywords": [],
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}

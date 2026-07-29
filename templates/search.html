@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Search{% endblock %}
+{% block content %}
+    <h1>Search Students</h1>
+    <form method="get" class="form form-inline">
+        <input type="text" name="q" placeholder="Search by ID, name, or subject" value="{{ keyword }}">
+        <button type="submit" class="btn btn-primary">Search</button>
+    </form>
+
+    {% if keyword %}
+        {% if results %}
+        <table class="data-table">
+            <thead>
+                <tr><th>ID</th><th>Name</th><th>Subject</th><th>Score</th></tr>
+            </thead>
+            <tbody>
+                {% for s in results %}
+                <tr>
+                    <td>{{ s.student_id }}</td>
+                    <td>{{ s.name }}</td>
+                    <td>{{ s.subject }}</td>
+                    <td>{{ s.score }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p class="empty-state">No matches for "{{ keyword }}".</p>
+        {% endif %}
+    {% endif %}
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Statistics{% endblock %}
+{% block content %}
+    <h1>Student Statistics</h1>
+    {% if stats.count == 0 %}
+        <p class="empty-state">No students available for statistics.</p>
+    {% else %}
+        <div class="stat-cards">
+            <div class="stat-card"><span class="stat-number">{{ stats.count }}</span><span class="stat-label">Students</span></div>
+            <div class="stat-card"><span class="stat-number">{{ "%.2f"|format(stats.average) }}</span><span class="stat-label">Average</span></div>
+            <div class="stat-card"><span class="stat-number">{{ "%.2f"|format(stats.highest) }}</span><span class="stat-label">Highest</span></div>
+            <div class="stat-card"><span class="stat-number">{{ "%.2f"|format(stats.lowest) }}</span><span class="stat-label">Lowest</span></div>
+            <div class="stat-card"><span class="stat-number">{{ "%.2f"|format(stats.median) }}</span><span class="stat-label">Median</span></div>
+            <div class="stat-card"><span class="stat-number">{{ "%.2f"|format(stats.std_dev) }}</span><span class="stat-label">Std. Deviation</span></div>
+        </div>
+        <p class="hint">These numbers are calculated with NumPy in <code>StudentManager.get_statistics()</code>.</p>
+    {% endif %}
+{% endblock %}

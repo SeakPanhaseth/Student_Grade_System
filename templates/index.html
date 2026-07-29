@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+    <h1>Dashboard</h1>
+
+    <div class="stat-cards">
+        <div class="stat-card">
+            <span class="stat-number">{{ stats.count }}</span>
+            <span class="stat-label">Students</span>
+        </div>
+        {% if stats.count > 0 %}
+        <div class="stat-card">
+            <span class="stat-number">{{ "%.1f"|format(stats.average) }}</span>
+            <span class="stat-label">Average Score</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-number">{{ "%.1f"|format(stats.highest) }}</span>
+            <span class="stat-label">Highest Score</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-number">{{ "%.1f"|format(stats.lowest) }}</span>
+            <span class="stat-label">Lowest Score</span>
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="actions-row">
+        <a href="{{ url_for('add_student') }}" class="btn btn-primary">+ Add Student</a>
+        <a href="{{ url_for('export') }}" class="btn btn-secondary">Export Report</a>
+    </div>
+
+    {% if students %}
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>ID</th><th>Name</th><th>Gender</th><th>Email</th>
+                <th>Phone</th><th>Age</th><th>Subject</th><th>Score</th><th>Grade</th><th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for s in students %}
+            <tr>
+                <td>{{ s.student_id }}</td>
+                <td>{{ s.name }}</td>
+                <td>{{ s.gender }}</td>
+                <td>{{ s.email }}</td>
+                <td>{{ s.phone }}</td>
+                <td>{{ s.age }}</td>
+                <td>{{ s.subject }}</td>
+                <td>{{ s.score }}</td>
+                <td><span class="grade grade-{{ s.score_to_grade(s.score) }}">{{ s.score_to_grade(s.score) }}</span></td>
+                <td class="row-actions">
+                    <a href="{{ url_for('edit_student', student_id=s.student_id) }}">Edit</a>
+                    <form action="{{ url_for('delete_student', student_id=s.student_id) }}" method="post"
+                          onsubmit="return confirm('Delete {{ s.name }}?');">
+                        <button type="submit" class="link-button">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p class="empty-state">No students yet. Click "Add Student" to create your first record.</p>
+    {% endif %}
+{% endblock %}

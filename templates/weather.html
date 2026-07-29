@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Weather{% endblock %}
+{% block content %}
+    <h1>Weather Information</h1>
+    <form method="post" class="form form-inline">
+        <input type="text" name="city" placeholder="Enter city name" required>
+        <button type="submit" class="btn btn-primary">Get Weather</button>
+    </form>
+
+    {% if error %}
+        <p class="flash flash-error">{{ error }}</p>
+    {% endif %}
+
+    {% if weather %}
+    <div class="weather-card">
+        <h2>{{ weather.city }}</h2>
+        <p><strong>Temperature:</strong> {{ weather.temperature_c }} °C</p>
+        <p><strong>Humidity:</strong> {{ weather.humidity_percent }}%</p>
+        <p><strong>Wind Speed:</strong> {{ weather.wind_speed_kmh }} km/h</p>
+        <p><strong>Condition:</strong> {{ weather.condition }}</p>
+        <p class="hint">As of {{ weather.as_of }}</p>
+    </div>
+    {% endif %}
+{% endblock %}
